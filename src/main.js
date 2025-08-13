@@ -1,19 +1,27 @@
-// import './assets/main.css'
-// import '@/assets/style.css'
 import 'bootstrap/dist/css/bootstrap.min.css'
 
 import { createApp } from 'vue'
 import App from './App.vue'
+import router from './router'
 
+// PrimeVue imports
 import PrimeVue from 'primevue/config'
-import Aura from '@primevue/themes/aura'
-// import DataTable from 'primevue/datatable'
-// import Column from 'primevue/Column'
+import DataTable from 'primevue/datatable'
+import Column from 'primevue/column'
 
-const app = createApp(App)
-app.use(PrimeVue, { theme: { preset: Aura } })
+// Import firebase initialization
+import './firebase/init'
 
-// app.component('DataTable', DataTable)
-// app.component('Column', Column)
+// Create Vue app
+const vueApp = createApp(App)
 
-app.mount('#app')
+// Register PrimeVue components
+vueApp.use(PrimeVue)
+vueApp.component('DataTable', DataTable)
+vueApp.component('Column', Column)
+
+// Use router
+vueApp.use(router)
+
+// Mount the app
+vueApp.mount('#app')
