@@ -1,0 +1,2 @@
+This file was created to trigger a GitHub Actions deployment and create the gh-pages branch.
+You can safely delete this file after deployment.
